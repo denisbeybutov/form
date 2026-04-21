@@ -1,0 +1,230 @@
+@font-face {
+    font-family: 'Karla-Bold';
+    src: url('./fonts/Karla-Bold.ttf');
+    font-weight: 700;
+}
+@font-face {
+    font-family: 'Karla-Regular';
+    src: url('./fonts/Karla-Regular.ttf');
+    font-weight: 400;
+}
+
+:root {
+    --height-field: 35px;
+    --border-radius: 5px;
+    --gap: 10px;
+    --accent-color: rgb(1, 127, 108);
+    --accent-color-light: rgba(34, 127, 82, 0.15);
+    --accent-color-dark: rgb(1, 77, 66);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Karla-Regular';
+    background-color: rgb(232, 254, 243);
+}
+
+.container {
+    padding: 50px;
+}
+
+.form {
+    width: 500px;
+    background-color: white;
+    box-shadow: 0px 0px 10px 0px rgb(221, 221, 221,.5);
+    border-radius: 10px;
+    margin: 0 auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form__header {
+    font-size: 20px;
+    color: var(--accent-color-dark);
+    font-family: 'Karla-Bold';
+}
+
+.form__name {
+    display: flex;
+    gap: var(--gap);
+}
+
+.name,
+.last {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: var(--gap);
+}
+
+.name__label,
+.last__label,
+.form__email-header,
+.form__query-header,
+.query-type__label.container,
+.message__header,
+.form__checkbox-label {
+    font-size: 11px;
+    color: grey;
+}
+
+.name__input,
+.last__input,
+.form__email-input,
+.message__textarea {
+    height: var(--height-field);
+    border-radius: var(--border-radius);
+    border: 1px solid grey;
+    padding: 7px 16px;
+    font-family: 'Karla-Regular';
+    color: rgb(101, 101, 101);
+    outline: none;
+    cursor: pointer;
+}
+
+.name__input:hover,
+.last__input:hover,
+.form__email-input:hover,
+.message__textarea:hover {
+    border: 1.3px solid var(--accent-color);    
+}
+
+.form__email {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+.form__query {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.query-type {
+    display: flex;
+    gap: var(--gap);
+}
+
+.query-type__label {
+    border: 1px solid grey;
+    padding: 5px;
+    width: 50%;
+    color: rgb(109, 109, 109);
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+    padding: 0 20px;
+    height: var(--height-field);
+    border-radius: var(--border-radius);
+}
+
+.query-type__input {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border: 1px solid grey;
+    border-radius: 50%;
+    background-color: white;
+    padding: 1.5px;
+}
+
+.query-type__input:checked {
+    background-color: var(--accent-color);
+    background-clip: content-box;
+    border: 2px solid var(--accent-color);
+}
+
+.query-type__label:has(.query-type__input:checked) {
+    background-color: var(--accent-color-light);
+}
+
+
+.form__message,
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+.message__textarea{
+    height: 78px;
+    resize: none;
+    line-height: 1.5;
+}
+
+
+
+.form__checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+    cursor: pointer;
+}
+
+.form__checkbox-input{
+    cursor: pointer;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border: 1px solid grey;
+}
+
+.form__checkbox-input:checked {
+    background-color: var(--accent-color);
+    background: url('./img/icon-checkbox-check.svg') center/cover no-repeat ;
+    
+}
+
+.form__button{
+    font-family: 'Karla-Regular';
+    font-size: 11px;
+    height: var(--height-field);
+    border-radius: var(--border-radius);
+    border: none;
+    background-color: var(--accent-color);
+    color: white;
+    cursor: pointer;
+}
+
+.form__button:hover {
+    background-color: var(--accent-color-dark);
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 15px;
+    }
+    .form {
+        width: 100%;
+    }
+
+    .form__name {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .name,
+    .last {
+        width: 100%;
+    }
+
+    .query-type {
+        flex-direction: column;
+        
+    }
+
+    .query-type__label {
+        width: 100%;
+    }
+}
