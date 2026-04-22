@@ -2,12 +2,80 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
     <link rel="stylesheet" href="./style.css">
     <title>Form</title>
 </head>
 <body>
-    Form
+    <div class="container">
+        <form action="" class="form" id="form">
+            <h1 class="form__header">Contact Us</h1>
+            <div class="form__name">
+                <div class="name">
+                    <label class="name__label" for="first-name">First Name *</label>                    
+                    <input class="name__input" type="text" id="first-name">
+                    <p class="error hidden">This field is required</p>
+                </div>
+                <div class="last">
+                    <label class="last__label" for="last-name">Last Name *</label>
+                    <input class="last__input" type="text" id="last-name">
+                    <p class="error hidden">This field is required</p>
+                </div>
+            </div>
+            <div class="form__email">
+                <label class="form__email-header" for="email">Email Address *</label>
+                <input class="form__email-input" type="text" id="email">
+                <p class="error hidden">Please enter a valid email address</p>
+            </div>
+            <div class="form__query">
+                <p class="form__query-header">Query Type *</p>
+                <div class="query-type">
+                    <label class="query-type__label" for="general">
+                        <input class="query-type__input" name="query-type" type="radio" id="general">
+                        <p class="query-type__text">General Enquiry</p>
+                    </label>
+                    <label class="query-type__label" for="support">
+                        <input class="query-type__input" name="query-type" type="radio" id="support">
+                        <p class="query-type__text">Support Requset</p>
+                    </label>
+                    
+                </div>
+                <p class="query-type__error error hidden">Please select a query type</p>
+                
+            </div>
+            <div class="form__message">
+                <div class="message">
+                    <label class="message__header" for="message">Message *</label>                
+                    <textarea class="message__textarea" id="message"></textarea>
+                </div>                
+                <p class="error hidden">This field is required</p>
+            </div>
+            <div class="form__checkbox">
+                <label class="form__checkbox-label" for="checkbox">
+                    <input class="form__checkbox-input" type="checkbox" id="checkbox">
+                    I consent to being contacted by the team *
+                </label>
+                <p class="error hidden">To submit this form, please consent to being contacted</p>
+            </div>
+            <button class="form__button" id="form__submit">Submit</button>
+            <p class="form__error error hidden">
+                The form has not been submitted, fill in the red fields. <br>
+                Field length from 5 to 30 characters <br>
+                Do not use special characters: ` @ # $ % & * ( ) _ + =
+            </p>
+        </form>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal__header">
+            <img class="modal__header-img" src="./img/icon-success-check.svg" alt="">
+            <p class="modal__header-text">Message Sent!</p>
+        </div>
+        <div class="modal__main">
+            Thanks for compleating the form. We'll be in touch soon!
+        </div>
+    </div>
+
     <script src="./script.js"></script>
 </body>
 </html>
