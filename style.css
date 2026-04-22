@@ -152,6 +152,10 @@ body {
     background-color: var(--accent-color-light);
 }
 
+.query-type__label:has(.query-type__input:focus){
+    border: 1.3px solid var(--accent-color);
+}
+
 
 .form__message,
 .message {
@@ -193,6 +197,11 @@ body {
     
 }
 
+.form__checkbox-input:focus {
+    outline: none;
+    border: 1.3px solid var(--accent-color);
+}
+
 .form__button{
     font-family: 'Karla-Regular';
     font-size: 11px;
@@ -206,6 +215,11 @@ body {
 
 .form__button:hover {
     background-color: var(--accent-color-dark);
+}
+
+.form__button:focus {
+    outline: none;
+    border: 2px solid var(--accent-color-dark);
 }
 
 .error {
@@ -227,10 +241,20 @@ body {
     background-color: var(--accent-color-dark);
     color: white;
     border-radius: 10px;
-    padding: 20px;
+    padding: 0 20px;
     display: flex;
     flex-direction: column;
     gap: var(--gap);
+    overflow: hidden;
+    height: 0px;
+    transition: all .5s;
+}
+
+ .active {
+    height: 200px;
+    padding: 20px;
+    height: fit-content;
+    
 }
 
 .modal__header {
@@ -255,6 +279,8 @@ body {
 .hidden {
     display: none;
 }
+
+
 
 @media (max-width: 600px) {
 
