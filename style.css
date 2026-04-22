@@ -15,7 +15,8 @@
     --gap: 10px;
     --accent-color: rgb(1, 127, 108);
     --accent-color-light: rgba(34, 127, 82, 0.15);
-    --accent-color-dark: rgb(1, 77, 66);
+    --accent-color-dark: rgb(41, 69, 65);
+    --color-error: rgb(212, 101, 101);
 }
 
 * {
@@ -30,7 +31,7 @@ body {
 }
 
 .container {
-    padding: 50px;
+    padding: 90px;
 }
 
 .form {
@@ -86,7 +87,7 @@ body {
     font-family: 'Karla-Regular';
     color: rgb(101, 101, 101);
     outline: none;
-    cursor: pointer;
+    
 }
 
 .name__input:hover,
@@ -94,7 +95,9 @@ body {
 .form__email-input:hover,
 .message__textarea:hover {
     border: 1.3px solid var(--accent-color);    
+    cursor: pointer;
 }
+
 
 .form__email {
     display: flex;
@@ -136,6 +139,7 @@ body {
     border-radius: 50%;
     background-color: white;
     padding: 1.5px;
+    outline: none;
 }
 
 .query-type__input:checked {
@@ -162,7 +166,11 @@ body {
     line-height: 1.5;
 }
 
-
+.form__checkbox {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
 
 .form__checkbox-label {
     display: flex;
@@ -200,6 +208,54 @@ body {
     background-color: var(--accent-color-dark);
 }
 
+.error {
+    color: var(--color-error);
+    font-size: 11px;
+}
+
+.input-error {
+    border: 1px solid var(--color-error);
+}
+
+
+
+.modal {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translate(-50%);
+    background-color: var(--accent-color-dark);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+}
+
+.modal__header {
+    display: flex;
+    gap: var(--gap);
+    align-items: center;
+}
+
+.modal__header-text {
+    font-size: 15px;
+}
+
+.modal__header-img {
+    width: 15px;
+}
+
+.modal__main {
+    font-size: 13px;
+    color: rgb(201, 200, 200);
+}
+
+.hidden {
+    display: none;
+}
+
 @media (max-width: 600px) {
 
     .container {
@@ -226,5 +282,9 @@ body {
 
     .query-type__label {
         width: 100%;
+    }
+
+    .modal {
+        width: 80%;
     }
 }
