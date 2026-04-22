@@ -284,6 +284,7 @@ body {
 
 @media (max-width: 600px) {
 
+
     .container {
         padding: 15px;
     }
@@ -291,9 +292,28 @@ body {
         width: 100%;
     }
 
+    .form__header {
+        font-size: 30px;
+    }
     .form__name {
         flex-direction: column;
         gap: 15px;
+    }
+
+    .name__label,
+    .name__input,
+    .last__label,
+    .last__input,
+    .form__email-header,
+    .form__email-input,
+    .form__query-header ,
+    .query-type__text,
+    .message__header,
+    .message__textarea,
+    .form__checkbox-label,
+    .form__button
+     {
+        font-size: 17px;
     }
 
     .name,
